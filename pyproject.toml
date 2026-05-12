@@ -1,0 +1,25 @@
+[project]
+name = "fastmail-cli"
+version = "0.1.0"
+description = "A command-line interface for Fastmail via JMAP."
+requires-python = ">=3.11"
+authors = [{ name = "Michael Henry" }]
+license = { text = "MIT" }
+dependencies = [
+    "typer>=0.12",
+    "rich>=13.7",
+    "httpx>=0.27",
+    "httpx-sse>=0.4",
+    "keyring>=25",
+    "python-dateutil>=2.9",
+]
+
+[project.scripts]
+fastmail = "fastmail_cli.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fastmail_cli"]
